@@ -5,8 +5,9 @@ MODEL_NAME = os.getenv("RESUMEFORGE_MODEL", "gemma4:e4b")
 # Ollama's default context window is only a few thousand tokens and it silently
 # drops the start of the prompt when it overflows, which loses interview details.
 NUM_CTX = int(os.getenv("RESUMEFORGE_NUM_CTX", "16384"))
-CHAT_TEMPERATURE = float(os.getenv("RESUMEFORGE_CHAT_TEMPERATURE", "0.3"))
-
+CHAT_TEMPERATURE = float(os.getenv("RESUMEFORGE_CHAT_TEMPERATURE", "1.0"))
+TOP_K = float(os.getenv("RESUME_FORGE_TOP_K","25"))
+TOP_P = float(os.getenv("RESUME_FORGE_TOP_P", "0.95"))
 # --- Storage ---
 DB_PATH = os.getenv("RESUMEFORGE_DB", "resume_vault.db")
 FACTS_PARQUET_PATH = os.getenv("RESUMEFORGE_FACTS_PARQUET", "resume_backup.parquet")
